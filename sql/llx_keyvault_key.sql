@@ -20,6 +20,7 @@ CREATE TABLE llx_keyvault_key(
 	ref varchar(128) NOT NULL, 
 	label varchar(128) NOT NULL, 
 	login varchar(128), 
+	email varchar(255), 
 	pass varchar(128), 
 	url varchar(255), 
 	fk_soc integer, 
@@ -38,3 +39,7 @@ CREATE TABLE llx_keyvault_key(
 	status integer NOT NULL
 	-- END MODULEBUILDER FIELDS
 ) ENGINE=innodb;
+
+-- Mise à jour des installations existantes (1.4) : ajout du champ email.
+-- L'erreur « colonne déjà existante » est ignorée par Dolibarr à la réactivation du module.
+ALTER TABLE llx_keyvault_key ADD COLUMN email varchar(255) AFTER login;
