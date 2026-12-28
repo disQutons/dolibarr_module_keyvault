@@ -445,6 +445,43 @@ class Key extends CommonObject
 	}
 
 	/**
+	 * Indique si un utilisateur a le droit d'ouvrir cette clé (fiche et onglets).
+	 * Règles : clé sans utilisateur ni groupe autorisé = visible par tous ; le créateur garde
+	 * toujours l'accès (issue #4) ; sinon l'utilisateur doit être autorisé directement ou
+	 * appartenir à un groupe autorisé.
+	 *
+	 * @param	User	$user	Utilisateur à contrôler
+	 * @return	bool			true si l'accès est autorisé
+	 */
+	public function userCanAccess($user)
+	{
+		if (empty($this->rights_user) && empty($this->rights_group)) {
+			return true;
+		}
+		if (!empty($this->fk_user_creat) && (int) $this->fk_user_creat === (int) $user->id) {
+			return true;
+		}
+		if (!empty($this->rights_user) && in_array($user->id, explode(',', $this->rights_user))) {
+			return true;
+		}
+		if (!empty($this->rights_group)) {
+			require_once DOL_DOCUMENT_ROOT.'/user/class/usergroup.class.php';
+			$userGroup = new UserGroup($this->db);
+			$userGroups = $userGroup->listGroupsForUser($user->id);
+			if (is_array($userGroups)) {
+				foreach (explode(',', $this->rights_group) as $groupId) {
+					if (array_key_exists($groupId, $userGroups)) {
+						return true;
+					}
+				}
+			} else {
+				dol_syslog("Erreur lors de la récupération des groupes de l'utilisateur.", LOG_ERR);
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Load object in memory from the database
 	 *
 	 * @param	int    		$id   			Id object
@@ -579,6 +616,10 @@ class Key extends CommonObject
 	 */
 	public function delete(User $user, $notrigger = 0)
 	{
+		// deleteCommon() ne nettoie pas llx_element_contact : on retire d'abord les contacts liés à la clé
+		if ($this->delete_linked_contact() < 0) {
+			return -1;
+		}
 		return $this->deleteCommon($user, $notrigger);
 		//return $this->deleteCommon($user, $notrigger, 1);
 	}

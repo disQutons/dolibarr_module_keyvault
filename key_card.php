@@ -184,46 +184,8 @@ if ($id > 0) {
     $object = new Key($db);
     $object->fetch($id);
 
-    $accessAllowed = false;
-	
-	// Si ni utilisateurs ni groupes autorisés ne sont définis, la clé n'est pas restrictive.
-	if (empty($object->rights_user) && empty($object->rights_group)) {
-		$accessAllowed = true;
-	}
-	
-	// Le créateur de la clé garde toujours accès, même s'il n'est pas (ou plus) dans les utilisateurs/groupes
-	// autorisés (voir issue #4 : perte d'accès du créateur après ajout à un groupe non autorisé).
-	if (!$accessAllowed && !empty($object->fk_user_creat) && (int) $object->fk_user_creat === (int) $user->id) {
-		$accessAllowed = true;
-	}
-
-    // Vérification des utilisateurs autorisés
-    if (!empty($object->rights_user)) {
-        $userIds = explode(',', $object->rights_user);
-        if (in_array($user->id, $userIds)) {
-            $accessAllowed = true;
-        }
-    }
-
-    // Vérification des groupes autorisés
-    if (!$accessAllowed && !empty($object->rights_group)) {
-        $groupIds = explode(',', $object->rights_group);
-
-        // Instanciation de UserGroup pour appeler listGroupsForUser
-        $userGroup = new UserGroup($db);
-        $userGroups = $userGroup->listGroupsForUser($user->id);
-
-        if (is_array($userGroups)) {
-            foreach ($groupIds as $groupId) {
-                if (array_key_exists($groupId, $userGroups)) {
-                    $accessAllowed = true;
-                    break;
-                }
-            }
-        } else {
-            dol_syslog("Erreur lors de la récupération des groupes de l'utilisateur.", LOG_ERR);
-        }
-    }
+    // Règles d'accès (utilisateurs/groupes autorisés, créateur) : voir Key::userCanAccess()
+    $accessAllowed = $object->userCanAccess($user);
 
     // Accès refusé si non autorisé
     if (!$accessAllowed) {
@@ -616,10 +578,12 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$userIds = explode(',', $object->rights_user);
 		$userLinks = array();
 		foreach ($userIds as $userId) {
-			$user = new User($db);
-			$user->fetch($userId);
+			// $tmpuser et non $user : $user est l'utilisateur connecté, utilisé ensuite pour les droits et les hooks
+			$tmpuser = new User($db);
+			$tmpuser->fetch($userId);
+			$tmpusername = $tmpuser->getFullName($langs);
 			// Construction du lien vers la fiche de l'utilisateur
-			$userLink = '<a href="'.DOL_URL_ROOT.'/custom/keyvault/key_list.php?search_rights_user='.$user->getFullName($langs).'">'.$user->getFullName($langs).'</a>';
+			$userLink = '<a href="'.DOL_URL_ROOT.'/custom/keyvault/key_list.php?search_rights_user='.urlencode($tmpusername).'">'.dol_escape_htmltag($tmpusername).'</a>';
 			$userLinks[] = $userLink;
 		}
 		$userDisplay = implode(', ', $userLinks);

@@ -113,6 +113,10 @@ if (!isModEnabled("keyvault")) {
 if (!$permissiontoread) {
 	accessforbidden();
 }
+// Même restriction que la fiche : utilisateurs/groupes autorisés sur la clé
+if ($object->id > 0 && !$object->userCanAccess($user)) {
+	accessforbidden($langs->trans("UnauthorizedAccess"), 0, 0, 0);
+}
 
 
 /*
@@ -184,6 +188,7 @@ if ($object->id) {
 	$linkback = '<a href="'.dol_buildpath('/keyvault/key_list.php', 1).'?restore_lastsearch_values=1'.(!empty($socid) ? '&socid='.$socid : '').'">'.$langs->trans("BackToList").'</a>';
 
 	$morehtmlref = '<div class="refidno">';
+	$morehtmlref .= '<span>'.dol_escape_htmltag($object->label).'</span>';
 	/*
 	 // Ref customer
 	 $morehtmlref.=$form->editfieldkey("RefCustomer", 'ref_client', $object->ref_client, $object, 0, 'string', '', 0, 1);

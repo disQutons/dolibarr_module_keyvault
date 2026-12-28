@@ -48,12 +48,23 @@ function keyPrepareHead($object)
 	$head[$h][2] = 'card';
 	$h++;
 
-	/*if ($showtabofpagecontact) {
+	if ($showtabofpagecontact) {
+		// Contacts internes (utilisateurs) et externes (contacts de tiers) liés à la clé
+		$nbContact = 0;
+		foreach (array('internal', 'external') as $source) {
+			$tmpcontacts = $object->liste_contact(-1, $source);
+			if (is_array($tmpcontacts)) {
+				$nbContact += count($tmpcontacts);
+			}
+		}
 		$head[$h][0] = dol_buildpath("/keyvault/key_contact.php", 1).'?id='.$object->id;
-		$head[$h][1] = $langs->trans("Contacts");
+		$head[$h][1] = $langs->trans("ContactsAddresses");
+		if ($nbContact > 0) {
+			$head[$h][1] .= '<span class="badge marginleftonlyshort">'.$nbContact.'</span>';
+		}
 		$head[$h][2] = 'contact';
 		$h++;
-	}*/
+	}
 
 	if ($showtabofpagenote) {
 		if (isset($object->fields['note_public']) || isset($object->fields['note_private'])) {

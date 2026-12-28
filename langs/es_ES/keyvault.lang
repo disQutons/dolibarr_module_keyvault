@@ -83,3 +83,13 @@ Key=Clé
 KeyVault=Coffre-fort
 ShowKey=Afficher la clé
 AuthorizedUsers=Utilisateurs autorisés
+
+#
+# Dictionnaires et contacts (1.4)
+#
+KeyVaultCategoryDictionary=KeyVault: Categorías de claves
+KeyVaultKeyElement=KeyVault - Clave
+TypeContact_key_internal_RESPONSIBLE=Responsable de la clave
+TypeContact_key_internal_USER=Usuario de la clave
+TypeContact_key_external_SUPPORT=Contacto de soporte del servicio
+TypeContact_key_external_OWNER=Titular de la cuenta
