@@ -109,6 +109,8 @@ class modKeyVault extends DolibarrModules
 			'menus' => 0,
 			// Set this to 1 if module overwrite template dir (core/tpl)
 			'tpl' => 0,
+			// Déclare l'élément 'key' pour le dictionnaire des types de contact (admin/dict.php, colonne « Élément »)
+			'contactelement' => array('key' => 'KeyVaultKeyElement'),
 			// Set this to 1 if module has its own barcode directory (core/modules/barcode)
 			'barcode' => 0,
 			// Set this to 1 if module has its own models directory (core/modules/xxx)
@@ -235,7 +237,7 @@ class modKeyVault extends DolibarrModules
 		 // List of tables we want to see into dictionary editor
 		 'tabname' => array(MAIN_DB_PREFIX."c_keyvault_category"),
 		 // Label of tables
-		 'tablib' => array("KeyVault : Category"),
+		 'tablib' => array("KeyVaultCategoryDictionary"),
 		 // Request to select fields
 		 'tabsql' => array('SELECT f.rowid as rowid, f.ref, f.label, f.active, f.position FROM '.MAIN_DB_PREFIX.'c_keyvault_category as f'),
 		 // Sort order
