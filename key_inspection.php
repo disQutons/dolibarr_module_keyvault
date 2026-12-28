@@ -149,7 +149,9 @@ print '</form>';
 if ($userid > 0) {
 	$sql = "SELECT k.rowid, k.ref, k.label, k.status";
 	$sql .= " FROM ".MAIN_DB_PREFIX."keyvault_key as k";
-	$sql .= " WHERE k.rights_user = ".$userid;
+	// rights_user contient une liste d'ids séparés par des virgules : une égalité ne trouvait que les clés
+	// autorisées à ce seul utilisateur
+	$sql .= " WHERE FIND_IN_SET(".((int) $userid).", k.rights_user) > 0";
 	$sql .= " ORDER BY k.label ASC";
 	//$sql .= $db->plimit($max, 0);
 
@@ -194,7 +196,7 @@ print '</div><div class="fichetwothirdright">';
 // Group user
 if ($userid > 0) {
     // Récupérer les groupes de l'utilisateur
-    $sql_groups = "SELECT fk_usergroup FROM " . MAIN_DB_PREFIX . "usergroup_user WHERE fk_user = " . $userid;
+    $sql_groups = "SELECT fk_usergroup FROM " . MAIN_DB_PREFIX . "usergroup_user WHERE fk_user = " . ((int) $userid);
     $resql_groups = $db->query($sql_groups);
 
     $group_ids = array();
@@ -208,14 +210,15 @@ if ($userid > 0) {
     if (!empty($group_ids)) {
 		$group_conditions = array();
         foreach ($group_ids as $group_id) {
-            $group_conditions[] = "FIND_IN_SET('" . $group_id . "', k.rights_group) > 0";
+            $group_conditions[] = "FIND_IN_SET(" . ((int) $group_id) . ", k.rights_group) > 0";
         }
         $group_condition = implode(" OR ", $group_conditions);
 
 		// Requête pour récupérer les clés
 		$sql = "SELECT k.rowid, k.ref, k.label, k.status";
 		$sql .= " FROM " . MAIN_DB_PREFIX . "keyvault_key as k";
-		$sql .= " WHERE FIND_IN_SET('" . $group_id . "', k.rights_group) > 0";
+		// Toutes les clés autorisées à au moins un des groupes de l'utilisateur (avant : seul le dernier groupe était testé)
+		$sql .= " WHERE (" . $group_condition . ")";
 		//$sql .= " WHERE k.rights_group IN (" . implode(",", $group_ids) . ")";
 		$sql .= " ORDER BY k.label ASC";
 
