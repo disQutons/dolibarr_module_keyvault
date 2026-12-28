@@ -96,7 +96,7 @@ top_httphead();
 //   autorisés propres à la clé (rights_user/rights_group), contrairement à key_card.php. On applique donc
 //   ici la même logique d'accès que key_card.php avant toute modification.
 
-$allowedFields = array('label', 'login', 'url', 'note_public', 'note_private', 'fk_soc', 'fk_categ');
+$allowedFields = array('label', 'login', 'email', 'url', 'note_public', 'note_private', 'fk_soc', 'fk_categ');
 
 // Update the object field with the new value
 if ($objectId && $field && isset($value)) {

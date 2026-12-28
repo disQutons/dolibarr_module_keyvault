@@ -84,7 +84,7 @@ class modKeyVault extends DolibarrModules
 		$this->editor_squarred_logo = 'logo_disQutons.png@subventions';					// Must be image filename into the module/img directory followed with @modulename. Example: 'myimage.png@keyvault'
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated', 'experimental_deprecated' or a version string like 'x.y.z'
-		$this->version = '1.3';
+		$this->version = '1.4';
 		// Url to the file with your last numberversion of this module
 		//$this->url_last_version = 'http://www.example.com/versionmodule.txt';
 
@@ -488,7 +488,7 @@ class modKeyVault extends DolibarrModules
 		$import_sample = array();
 		$keyforclass = 'Key'; $keyforclassfile='/keyvault/class/key.class.php'; $keyforelement='key@keyvault';
 		$this->import_fields_array[$r] = array(
-			's.ref'=>'Ref*', 's.label'=>"Label*", 's.login'=>"Login", 's.pass'=>"Password", 's.url'=>"URL",
+			's.ref'=>'Ref*', 's.label'=>"Label*", 's.login'=>"Login", 's.email'=>"Email", 's.pass'=>"Password", 's.url'=>"URL",
 			's.fk_soc'=>"ThirdParty", 's.status'=>"Status*", 's.note_public'=>"NotePublic", 's.note_private'=>"NotePrivate",
 			's.rights_user'=>"UserRights", 's.rights_group'=>"GroupRights", 's.fk_categ'=>"Category",
 		);
@@ -507,7 +507,7 @@ class modKeyVault extends DolibarrModules
 			's.rights_group'=>'^([0-9]+,)*[0-9]+$',
 		);
 		$import_sample = array(
-			's.label'=>"FramaDate Admin", 's.login'=>"admin", 's.pass'=>"superPassword", 's.url'=>"https://www.framadate.org",
+			's.label'=>"FramaDate Admin", 's.login'=>"admin", 's.email'=>"admin@example.com", 's.pass'=>"superPassword", 's.url'=>"https://www.framadate.org",
 			's.fk_soc'=>"123", 's.status'=>"1", 's.note_public'=>"NotePublic", 's.note_private'=>"NotePrivate",
 			's.rights_user'=>"34,25,16", 's.rights_group'=>"2,4,5", 's.fk_categ'=>"2",
 		);

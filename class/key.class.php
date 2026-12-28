@@ -134,6 +134,7 @@ class Key extends CommonObject
 		"ref" => array("type" => "varchar(128)", "label" => "Ref", "enabled" => "1", 'position' => 20, 'notnull' => 1, "visible" => "5", "index" => "1", "searchall" => "1", "showoncombobox" => "1", "validate" => "1", "comment" => "Reference of object"),
 		"label" => array("type" => "varchar(128)", "label" => "Label", "enabled" => "1", 'position' => 30, 'notnull' => 1, "visible" => "1", "alwayseditable" => "1", "searchall" => "1", "css" => "minwidth300", "cssview" => "wordbreak", "showoncombobox" => "2", "validate" => "1",),
 		"login" => array("type" => "varchar(128)", "label" => "Login", "enabled" => "1", "picto" => "user", 'position' => 40, 'notnull' => 0, "visible" => "1", "validate" => "1",'copytoclipboard' => '1',),
+		"email" => array("type" => "email", "label" => "Email", "enabled" => "1", "picto" => "email", 'position' => 45, 'notnull' => 0, "visible" => "1", "validate" => "1",'copytoclipboard' => '1',),
 		"pass" => array("type" => "password", "label" => "Password", "enabled" => "1", "picto" => "key", 'position' => 50, 'notnull' => 0, "visible" => "3", "validate" => "1",'copytoclipboard' => '1',),
 		"url" => array("type" => "url", "label" => "URL", "enabled" => "1", 'position' => 60, "picto" => "website", 'notnull' => 0, "visible" => "1", "validate" => "1",'copytoclipboard' => '1','placeholder' => 'https://...',),
 		"fk_soc" => array("type" => "integer:Societe:societe/class/societe.class.php:1:((status:=:1) AND (entity:IN:__SHARED_ENTITIES__))", "label" => "ThirdParty", "picto" => "company", "enabled" => "isModEnabled('societe')", 'position' => 650, 'notnull' => -1, "visible" => "1", "index" => "1", "css" => "maxwidth500 widthcentpercentminusxx", "csslist" => "tdoverflowmax150", "help" => "OrganizationEventLinkToThirdParty", "validate" => "1",),
@@ -155,6 +156,7 @@ class Key extends CommonObject
 	public $ref;
 	public $label;
 	public $login;
+	public $email;
 	public $pass;
 	public $url;
 	public $fk_soc;
