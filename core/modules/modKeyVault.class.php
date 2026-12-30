@@ -88,7 +88,7 @@ class modKeyVault extends DolibarrModules
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated', 'experimental_deprecated' or a version string like 'x.y.z'
 		$this->version = '1.4';
 		// Url to the file with your last numberversion of this module
-		//$this->url_last_version = 'http://www.example.com/versionmodule.txt';
+		$this->url_last_version = 'https://raw.githubusercontent.com/disQutons/dolibarr_module_keyvault/main/VERSION';
 
 		// Key used in llx_const table to save module status enabled/disabled (where KEYVAULT is value of property name of module in uppercase)
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
